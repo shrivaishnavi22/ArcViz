@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #101012;
+  --panel: #17171a;
+  --panel2: #1e1e22;
+  --line: #2a2a2f;
+  --gold: #c9a227;
+  --gold-soft: #e3c766;
+  --text: #f2f0ea;
+  --muted: #a8a6a0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+  .fade-in {
+    animation: none !important;
+  }
+}
+
+* { scrollbar-width: thin; scrollbar-color: #333 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+.gold { color: var(--gold); }
+.gold-border { border-color: rgba(201,162,39,.35) !important; }
+.panel { background: var(--panel); border: 1px solid var(--line); }
+.panel2 { background: var(--panel2); border: 1px solid var(--line); }
+
+.btn-gold {
+  background: linear-gradient(180deg, #d9b93c, #b8911f);
+  color: #141310;
+  font-weight: 600;
+  transition: filter .15s ease, transform .1s ease;
+}
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-gold:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: transparent;
+  transition: border-color .15s ease, background .15s ease;
+}
+.btn-ghost:hover { border-color: rgba(201,162,39,.6); background: #1d1d20; }
+
+.input {
+  background: #101013;
+  border: 1px solid var(--line);
+  color: var(--text);
+  outline: none;
+}
+.input:focus { border-color: rgba(201,162,39,.7); }
+
+.label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.chip { border: 1px solid var(--line); font-size: 12px; }
+
+.canvas-wrap canvas { outline: none; }
+
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.arch-grid {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
